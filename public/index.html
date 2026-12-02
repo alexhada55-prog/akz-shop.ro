@@ -429,6 +429,13 @@ header{background:rgba(255,255,255,.96)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   #fxLayer{display:none!important}
 }
+
+/* etichete produs: Nou / Promoție */
+.chip{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font:700 10.5px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2;width:auto;min-height:0}
+.chip.nou{background:#fff;color:var(--accent);border:1px solid var(--rose-200)}
+.chip.nou::before{content:"✦";font-size:9px}
+.chip.sale{background:linear-gradient(135deg,#c2335f,#e0577f);color:#fff}
+.chip.sale::before{content:"%";font-weight:800}
 </style>
 </head>
 <body>
@@ -526,11 +533,6 @@ header{background:rgba(255,255,255,.96)}
     <h2>Despre AKZ</h2>
     <p>AKZ reunește accesorii de cosmetică, pachete cadou personalizate și genți din mărgele, alese cu grijă pentru cei dragi și pentru tine.</p>
     <p>Fiecare produs este verificat înainte să ajungă la tine, iar cadourile pot fi personalizate după dorință. Nimic de serie, totul cu intenție.</p>
-    <div class="stats">
-      <div><b data-count="2026">2026</b><span>anul lansării</span></div>
-      <div><b data-count="4">4</b><span>categorii de produse</span></div>
-      <div><b>RO</b><span>livrare națională</span></div>
-    </div>
   </div>
   <div class="about-mark"><div><b>AKZ</b><small>STIL • CADOU • PERSONALITATE</small></div></div>
 </div></div>
@@ -538,7 +540,7 @@ header{background:rgba(255,255,255,.96)}
 <div class="wrap contact reveal" id="contact">
   <h2>Contact</h2>
   <div class="contact-grid">
-    <div class="contact-item">📍 <span>Str. Florilor nr. 12, Cluj-Napoca</span></div>
+    <div class="contact-item">📍 <span>Bucuresti</span></div>
     <div class="contact-item">🕒 <span>Luni–Vineri, 09:00–18:00</span></div>
     <div class="contact-item">📞 <a href="tel:+40712345678">+40 712 345 678</a></div>
   </div>
@@ -555,14 +557,6 @@ header{background:rgba(255,255,255,.96)}
   <details><summary>Cât durează livrarea?</summary><p>De obicei 24-48h din momentul confirmării comenzii, în toată țara.</p></details>
   <details><summary>Pot plăti la livrare?</summary><p>Da, plata se face ramburs, la curier, în momentul primirii coletului.</p></details>
 </div>
-
-<div class="wrap"><div class="news">
-  <svg class="ic "><use href="#i-mail"/></svg>
-  <div><h3>Abonează-te la newsletter!</h3><p>Fii primul care află despre noutăți, oferte speciale și idei de cadouri.</p></div>
-  <form onsubmit="subscribe(event)"><input type="email" id="newsEmail" required placeholder="Adresa ta de email"><button type="submit">Abonează-te</button></form>
-  <div class="soc"><span>Urmărește-ne:</span><a href="#" aria-label="Instagram"><svg class="ic "><use href="#i-insta"/></svg></a><a href="#" aria-label="TikTok"><svg class="ic "><use href="#i-tiktok"/></svg></a><a href="#" aria-label="Facebook"><svg class="ic "><use href="#i-fb"/></svg></a></div>
-  <p class="consent">Prin abonare ești de acord cu <a onclick="openPolicy('gdpr')">Politica de confidențialitate</a>. Te poți dezabona oricând.</p>
-</div></div>
 </main>
 
 <main id="shopPage" class="page">
@@ -773,7 +767,7 @@ function openQuick(id){
   const media = imgs.length ? `<img src="${imgs[0]}" alt="">` : (ICONS[p.icon]||ICONS.giftbox);
   const nav = imgs.length>1 ? `<button class="qnav qprev" aria-label="Poza anterioară" onclick="qvGo(-1)">‹</button><button class="qnav qnext" aria-label="Poza următoare" onclick="qvGo(1)">›</button><div class="qdots">${imgs.map((_,k)=>`<i class="${k===0?'on':''}"></i>`).join('')}</div>` : '';
   document.getElementById('quickBody').innerHTML = `<div class="qv">
-    <div class="qv-media" id="qvMedia">${p.tag?`<span class="chip ${p.tag==='Nou'?'nou':'promo'}">${esc(p.tag)}</span>`:''}${media}${nav}</div>
+    <div class="qv-media" id="qvMedia">${p.tag?`<span class="chip ${p.tag==='Nou'?'nou':'sale'}">${esc(p.tag)}</span>`:''}${media}${nav}</div>
     <div class="qv-info">
       <div class="cat">${esc(p.cat)}</div>
       <h3>${esc(p.name)}</h3>
@@ -913,7 +907,7 @@ function saveCart(){localStorage.setItem('akz_cart', JSON.stringify(cart)); rend
 function cardHTML(p){
   const multi = p.images && p.images.length>1;
   return `<div class="card">
-      <div class="thumb" role="button" tabindex="0" onclick="openQuick(${p.id})" onkeydown="if(event.key==='Enter')openQuick(${p.id})">${p.tag?`<span class="chip ${p.tag==='Nou'?'nou':'promo'}">${esc(p.tag)}</span>`:''}${thumbHTML(p)}${heartBtn(p)}${multi?`<span class="gallerycount">📷 ${p.images.length}</span>`:''}</div>
+      <div class="thumb" role="button" tabindex="0" onclick="openQuick(${p.id})" onkeydown="if(event.key==='Enter')openQuick(${p.id})">${p.tag?`<span class="chip ${p.tag==='Nou'?'nou':'sale'}">${esc(p.tag)}</span>`:''}${thumbHTML(p)}${heartBtn(p)}${multi?`<span class="gallerycount">📷 ${p.images.length}</span>`:''}</div>
       <div class="info">
         <div class="cat">${esc(p.cat)}</div>
         <h3 onclick="openQuick(${p.id})">${esc(p.name)}</h3>
