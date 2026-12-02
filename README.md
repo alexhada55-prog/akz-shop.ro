@@ -1,34 +1,24 @@
-# AKZ.ro — shop cu admin real (Netlify)
+# AKZ.ro — varianta simplă (index.html în rădăcină), cu poze multiple
 
-## Ce conține
-- `public/index.html` — site-ul (același design ca în demo)
-- `netlify/functions/login.mjs` — verifică parola de admin pe server
-- `netlify/functions/products.mjs` — citește / salvează produsele (Netlify Blobs)
-- `netlify.toml`, `package.json` — configurație
+În rădăcina repository-ului GitHub trebuie să apară exact:
+- index.html
+- netlify.toml
+- package.json
+- folderul netlify (conține folderul functions, cu login.mjs, products.mjs și img.mjs)
 
-Parola NU se află în cod. Ea stă doar în setările Netlify.
+Dacă încarci din browser pe calculator: trage în GitHub fișierele ȘI folderul `netlify` întreg (nu doar fișierele din el).
 
-## Pași de publicare (metoda recomandată: GitHub)
-1. Creează un repository nou pe GitHub și încarcă tot conținutul acestui folder (păstrând structura).
-2. În Netlify: **Add new site → Import an existing project** → alegi repository-ul → **Deploy**.
-   (Netlify instalează singur dependența din `package.json`.)
-3. În Netlify: **Site configuration → Environment variables** adaugă două variabile:
-   - `ADMIN_PASSWORD` — parola de admin (lungă, ex. 16+ caractere)
-   - `SESSION_SECRET` — un text aleator lung (40+ caractere), pe care nu îl ții minte și nu îl dai nimănui
-4. **Deploys → Trigger deploy → Deploy site** (ca variabilele să fie folosite).
-5. Deschide site-ul, jos apasă **Admin**, introdu parola și gestionează produsele.
+În Netlify, Site configuration -> Environment variables:
+- ADMIN_PASSWORD = parola ta de admin (lungă)
+- SESSION_SECRET = text aleator de 40+ caractere
+apoi Deploys -> Trigger deploy -> Deploy site.
 
-Alternativă fără GitHub: Netlify CLI (`npm i -g netlify-cli`, apoi `netlify deploy --prod` în acest folder).
-Nu garantez că „drag & drop” instalează dependențele funcțiilor; folosește GitHub sau CLI.
+Emailul și numărul de WhatsApp pentru comenzi se schimbă în index.html (ORDER_EMAIL, WHATSAPP_NUMBER).
 
-## Cum funcționează
-- Vizitatorii văd produsele salvate pe server. Până la primul salvat din admin se afișează produsele demo.
-- Adminul se autentifică, primește un token valid 8 ore; doar cu el se pot salva produse.
-- Serverul acceptă doar câmpurile așteptate (nume, preț, categorie, etichetă, pictogramă, mărimi, poză) și refuză restul.
-
-## Limite
-- Pozele sunt micșorate automat (480 px) și salvate în lista de produse. Total maxim ~5 MB pe salvare (aprox. 80–100 produse cu poză).
-  Dacă shop-ul crește mult, pozele se mută în stocare separată.
-- Schimbarea parolei: modifici `ADMIN_PASSWORD` în Netlify și redeployezi.
-- Comenzile rămân pe Email/WhatsApp; nu se stochează nimic despre clienți. Nu uita să pui în `index.html`
-  emailul și numărul de WhatsApp reale (căută `ORDER_EMAIL` și `WHATSAPP_NUMBER`).
+## Poze multiple pe produs (nou)
+- Fiecare produs poate avea până la 3 poze, încărcate din admin (câmpul „Poze”, poți selecta mai multe deodată).
+- Pozele NU mai stau în lista de produse, ci separat, servite prin funcția img.mjs la adrese de forma
+  /api/img/xxxxxxxx — de aceea produsele rămân mici și rapide, indiferent câte poze ai.
+- Pe card se vede prima poză; dacă produsul are mai multe, apare un marcaj „📷 2” / „📷 3” — click pe poză deschide
+  toate pozele produsului, una sub alta.
+- Dacă un produs nu are nicio poză încărcată, se arată pictograma aleasă (ca până acum).
