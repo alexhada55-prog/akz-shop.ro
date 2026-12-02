@@ -18,7 +18,7 @@ function isAdmin(req) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-const ICONS = ["sponge", "brush", "palette", "giftbox", "hoodie", "tee", "bluza", "cap", "pants", "jacket", "acc"];
+const ICONS = ["sponge", "brush", "palette", "giftbox", "bag", "mug", "scrunchie", "lipstick", "heart", "hoodie", "tee", "bluza", "cap", "pants", "jacket", "acc"];
 const IMG_URL_RE = /^\/api\/img\/[a-f0-9]{8,32}$/;
 
 // Acceptă doar câmpurile așteptate; orice altceva este ignorat.
@@ -45,6 +45,9 @@ function clean(list) {
       icon: ICONS.includes(p.icon) ? p.icon : "giftbox",
       sizes: sizes.length ? sizes : ["Unică"],
       images,
+      custom: p.custom === true,
+      customHint: String(p.customHint || "").trim().slice(0, 80),
+      desc: String(p.desc || "").trim().slice(0, 600),
     });
   }
   return out;
